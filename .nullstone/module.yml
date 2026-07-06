@@ -1,0 +1,17 @@
+org_name: nullstone
+name: gcp-gke-gpu-cores
+friendly_name: GPU Cores (GKE)
+description: Schedules a GKE app onto a GPU node pool and allocates GPU cores.
+category: capability
+subcategory: sidecars
+provider_types:
+    - gcp
+platform: k8s
+subplatform: gke
+type: ""
+appCategories:
+    - container
+is_public: true
+tool_name: opentofu
+include: []
+source_url: "https://github.com/nullstone-modules/gcp-gke-gpu-cores"
