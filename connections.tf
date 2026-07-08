@@ -5,7 +5,7 @@ data "ns_app_connection" "cluster_namespace" {
   contract = "cluster-namespace/gcp/k8s:gke"
 }
 
-data "ns_app_connection" "node_pool" {
+data "ns_connection" "node_pool" {
   name     = "node-pool"
   contract = "block/gcp/node-pool:gke"
 }
@@ -13,8 +13,8 @@ data "ns_app_connection" "node_pool" {
 locals {
   app_cluster_name = data.ns_app_connection.cluster_namespace.outputs.cluster_name
 
-  node_pool_cluster_name = try(data.ns_app_connection.node_pool.outputs.cluster_name, "")
-  node_selector          = data.ns_app_connection.node_pool.outputs.node_selector
+  node_pool_cluster_name = try(data.ns_connection.node_pool.outputs.cluster_name, "")
+  node_selector          = data.ns_connection.node_pool.outputs.node_selector
 }
 
 check "node_pool_in_same_cluster" {
